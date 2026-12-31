@@ -6,7 +6,7 @@ import {
   HomeServerManagerInterface,
   HomeServerEnvironmentConfiguration,
 } from '@web/Application/Device/DesktopSnjsExports'
-import { HomeServer, HomeServerInterface } from '@standardnotes/home-server'
+import type { HomeServerInterface } from '@standardnotes/home-server'
 
 import { WebContents } from 'electron'
 import { MessageToWebApp } from '../../Shared/IpcMessages'
@@ -132,6 +132,12 @@ export class HomeServerManager implements HomeServerManagerInterface {
   }
 
   async startHomeServer(): Promise<string | undefined> {
+    if (process.env.SN_PRIVATE_BUILD_DISABLE_HOME_SERVER !== 'false') {
+      return 'Home Server is disabled in this private Standard Notes build.'
+    }
+
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const { HomeServer } = require('@standardnotes/home-server') as typeof import('@standardnotes/home-server')
     this.homeServer = new HomeServer()
 
     try {

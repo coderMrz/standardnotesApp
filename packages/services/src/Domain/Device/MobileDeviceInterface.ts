@@ -6,7 +6,8 @@ import { AppleIAPReceipt } from '../Subscription/AppleIAPReceipt'
 import { ApplicationEvent } from '../Event/ApplicationEvent'
 import { NativeLocalizationState } from './NativeLocalizationState'
 
-import type { Notification } from '../../../../mobile/node_modules/@notifee/react-native/dist/index'
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Notification = any
 
 export interface MobileDeviceInterface extends DeviceInterface {
   environment: Environment.Mobile

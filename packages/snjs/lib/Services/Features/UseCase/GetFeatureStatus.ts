@@ -4,6 +4,7 @@ import { DecryptedItemInterface } from '@standardnotes/models'
 import { Subscription } from '@standardnotes/responses'
 import { FeatureStatus, ItemManagerInterface } from '@standardnotes/services'
 import { convertTimestampToMilliseconds } from '@standardnotes/utils'
+import { PRIVATE_DEPLOYMENT_UNLOCK_ALL } from '../PrivateDeployment'
 
 export class GetFeatureStatusUseCase {
   constructor(private items: ItemManagerInterface) {}
@@ -15,6 +16,10 @@ export class GetFeatureStatusUseCase {
     hasPaidAnyPartyOnlineOrOfflineSubscription: boolean
     inContextOfItem?: DecryptedItemInterface
   }): FeatureStatus {
+    if (PRIVATE_DEPLOYMENT_UNLOCK_ALL) {
+      return FeatureStatus.Entitled
+    }
+
     if (this.isFreeFeature(dto.featureId)) {
       return FeatureStatus.Entitled
     }

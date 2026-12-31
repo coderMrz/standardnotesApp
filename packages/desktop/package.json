@@ -1,5 +1,6 @@
 {
   "name": "@standardnotes/desktop",
+  "productName": "Standard Notes Private",
   "main": "./app/dist/index.js",
   "version": "3.110.223",
   "license": "AGPL-3.0",
@@ -88,8 +89,9 @@
     "webpack-merge": "*"
   },
   "build": {
-    "appId": "org.standardnotes.standardnotes",
-    "artifactName": "standard-notes-${version}-${os}-${arch}.${ext}",
+    "appId": "org.standardnotes.standardnotes.private",
+    "productName": "Standard Notes Private",
+    "artifactName": "standard-notes-private-${version}-${os}-${arch}.${ext}",
     "afterSign": "scripts/notarizeMac.js",
     "files": [
       "compiled/**/*",
@@ -123,13 +125,19 @@
       ]
     },
     "win": {
-      "certificateSubjectName": "Proton AG",
-      "publisherName": "Proton AG",
-      "signDlls": true,
-      "sign": "./scripts/windowsSign.js"
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
     },
     "nsis": {
-      "deleteAppDataOnUninstall": true
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
     },
     "linux": {
       "category": "Office",

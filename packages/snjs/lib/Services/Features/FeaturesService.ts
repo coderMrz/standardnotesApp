@@ -49,6 +49,7 @@ import {
 import { MigrateFeatureRepoToOfflineEntitlementsUseCase } from './UseCase/MigrateFeatureRepoToOfflineEntitlements'
 import { GetFeatureStatusUseCase } from './UseCase/GetFeatureStatus'
 import { SettingsClientInterface } from '../Settings/SettingsClientInterface'
+import { PRIVATE_DEPLOYMENT_UNLOCK_ALL } from './PrivateDeployment'
 
 export class FeaturesService
   extends AbstractService<FeaturesEvent>
@@ -318,6 +319,10 @@ export class FeaturesService
   }
 
   hasPaidAnyPartyOnlineOrOfflineSubscription(): boolean {
+    if (PRIVATE_DEPLOYMENT_UNLOCK_ALL) {
+      return true
+    }
+
     return this.onlineRolesIncludePaidSubscription() || this.hasOfflineRepo() || this.hasFirstPartyOnlineSubscription()
   }
 
@@ -402,10 +407,18 @@ export class FeaturesService
   }
 
   hasRole(roleName: RoleName): boolean {
+    if (PRIVATE_DEPLOYMENT_UNLOCK_ALL) {
+      return true
+    }
+
     return this.onlineRoles.includes(roleName.value) || this.offlineRoles.includes(roleName.value)
   }
 
   public hasMinimumRole(role: string): boolean {
+    if (PRIVATE_DEPLOYMENT_UNLOCK_ALL) {
+      return true
+    }
+
     const sortedAllRoles = Object.values(RoleName.NAMES)
 
     const sortedUserRoles = this.rolesBySorting(
@@ -423,6 +436,10 @@ export class FeaturesService
     featureId: NativeFeatureIdentifier | Uuid,
     options: { inContextOfItem?: DecryptedItemInterface } = {},
   ): FeatureStatus {
+    if (PRIVATE_DEPLOYMENT_UNLOCK_ALL) {
+      return FeatureStatus.Entitled
+    }
+
     return this.getFeatureStatusUseCase.execute({
       featureId,
       firstPartyRoles: this.hasFirstPartyOnlineSubscription()

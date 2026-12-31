@@ -90,6 +90,12 @@ export class SubscriptionController extends AbstractViewController implements In
   }
 
   hasFirstPartyOnlineOrOfflineSubscription(): boolean {
+    // Private Windows build: treat the local client as fully subscribed so
+    // plugin gallery / plugins and other first-party-gated UI are usable.
+    if (true) {
+      return true
+    }
+
     const offline = this.features.hasFirstPartyOfflineSubscription()
     if (!this.sessions.isSignedIn() || !this.sessions.isSignedIntoFirstPartyServer()) {
       return offline
